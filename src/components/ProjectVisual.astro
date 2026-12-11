@@ -1,0 +1,84 @@
+---
+import type { Visual } from '../data/content';
+
+/**
+ * Cada figura explica un sistema.
+ * Los <path class="draw"> usan pathLength="1": el CSS esconde el trazo
+ * (stroke-dashoffset: 1) y lo revela al entrar en pantalla.
+ */
+interface Props {
+	kind: Visual;
+	nodes?: string[];
+	label?: string;
+}
+
+const { kind, nodes = [], label = '' } = Astro.props;
+const width = Math.max(nodes.length, 1) * 100;
+const centers = nodes.map((_, index) => 50 + index * 100);
+---
+
+<div class="diagram mt-5">
+	{
+		kind === 'gate' && (
+			<svg viewBox="0 0 320 78" class="h-20 w-full" aria-hidden="true">
+				<path class="draw signal" pathLength="1" d="M16 26 H74" style="--step:0" />
+				<path class="draw signal" pathLength="1" d="M16 54 H74" style="--step:0" />
+				<path class="draw" pathLength="1" d="M74 14 H118 C158 14 158 66 118 66 H74 Z" style="--step:1" />
+				<path class="draw signal" pathLength="1" d="M158 40 H236" style="--step:2" />
+				<circle class="led" cx="252" cy="40" r="8" style="--step:3" />
+				<text x="4" y="22" class="diagram-label">A</text>
+				<text x="4" y="70" class="diagram-label">B</text>
+				<text x="268" y="44" class="diagram-label">LED</text>
+			</svg>
+		)
+	}
+
+	{
+		kind === 'flow' && (
+			<div>
+				<svg viewBox={`0 0 ${width} 36`} class="h-10 w-full" aria-hidden="true">
+					{centers.slice(0, -1).map((x, index) => (
+						<path
+							class="draw signal"
+							pathLength="1"
+							d={`M ${x + 12} 18 H ${centers[index + 1] - 12}`}
+							style={`--step:${index}`}
+						/>
+					))}
+					{centers.map((x, index) => (
+						<circle class="node" cx={x} cy="18" r="5" style={`--step:${index}`} />
+					))}
+				</svg>
+				<ol class="mt-1 grid" style={`grid-template-columns: repeat(${nodes.length}, minmax(0, 1fr))`}>
+					{nodes.map((node) => (
+						<li class="text-center font-mono text-[11px] text-muted">{node}</li>
+					))}
+				</ol>
+			</div>
+		)
+	}
+
+	{
+		kind === 'phone' && (
+			<svg viewBox="0 0 280 78" class="h-20 w-full" aria-hidden="true">
+				<rect class="frame" x="18" y="8" width="46" height="62" rx="8" />
+				<rect class="screen" x="24" y="16" width="34" height="46" rx="3" />
+				<g class="phone-card" style="--step:1">
+					<rect x="86" y="24" width="170" height="30" rx="7" />
+					<text x="100" y="43" class="diagram-label">{label}</text>
+				</g>
+			</svg>
+		)
+	}
+
+	{
+		kind === 'game' && (
+			<svg viewBox="0 0 280 78" class="h-20 w-full" aria-hidden="true">
+				<path class="draw" pathLength="1" d="M16 62 H264" style="--step:0" />
+				<rect class="player" x="40" y="40" width="16" height="22" rx="2" style="--step:1" />
+				<circle class="coin" cx="128" cy="46" r="6" style="--step:2" />
+				<rect class="enemy" x="196" y="46" width="16" height="16" rx="2" />
+			</svg>
+		)
+	}
+</div>

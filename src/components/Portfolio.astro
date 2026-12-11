@@ -1,0 +1,360 @@
+---
+import Icon from './Icon.astro';
+import ProjectVisual from './ProjectVisual.astro';
+import { content, type Lang } from '../data/content';
+
+interface Props {
+	lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = content[lang];
+const nav = t.sections.filter((section) => section.nav);
+
+const branches = [
+	{ d: 'M6 46 C6 46 8 16 30 12 H70', y: 12 },
+	{ d: 'M6 46 C20 46 24 30 42 24 H70', y: 24 },
+	{ d: 'M6 46 C22 46 28 36 46 34 H70', y: 34 },
+	{ d: 'M6 46 C18 46 24 44 40 44 H70', y: 44 },
+];
+---
+
+<header class="header-bar sticky top-0 z-30 border-b border-line">
+	<div class="mx-auto flex h-16 max-w-page items-center gap-3 px-5 sm:px-8">
+		<a href="#inicio" class="mono text-sm text-accent no-underline">{t.brand}</a>
+		<nav class="ml-4 hidden items-center gap-5 md:flex" aria-label={t.navAria}>
+			{
+				nav.map((section) => (
+					<a href={`#${section.id}`} class="text-sm text-muted no-underline hover:text-ink">
+						{section.label}
+					</a>
+				))
+			}
+		</nav>
+		<div class="ml-auto flex items-center gap-2">
+			<a href={t.switchHref} class="icon-btn" aria-label={t.switchAria}>{t.switchShort}</a>
+			<button type="button" class="icon-btn" data-theme-toggle aria-label={t.themeAria}>
+				<span class="when-dark"><Icon name="sun" /></span>
+				<span class="when-light"><Icon name="moon" /></span>
+			</button>
+			<button type="button" class="icon-btn" data-open-palette aria-label={t.openPalette}>
+				<Icon name="search" />
+				<kbd class="hidden sm:inline">Ctrl K</kbd>
+			</button>
+		</div>
+	</div>
+</header>
+
+<main class="mx-auto w-full max-w-page px-5 pb-28 sm:px-8">
+	<section id="inicio" data-section class="grid items-start gap-10 py-12 lg:grid-cols-[minmax(0,1fr)_minmax(18rem,26rem)] lg:py-16">
+		<div class="min-w-0">
+			<div class="flex items-center gap-4">
+				<img
+					src="/avatar.jpg"
+					alt=""
+					width="72"
+					height="72"
+					class="h-[4.5rem] w-[4.5rem] rounded-2xl border border-line object-cover"
+				/>
+				<div>
+					<p class="mono text-xs text-accent">{t.status}</p>
+					<p class="mono mt-1 text-xs text-muted">{t.fullName}</p>
+				</div>
+			</div>
+			<h1 class="mt-7 text-4xl font-semibold tracking-tight sm:text-6xl">{t.greeting}</h1>
+			<p class="mt-4 text-xl sm:text-2xl">{t.role}</p>
+			<p class="mt-4 max-w-xl text-lg leading-relaxed text-muted">{t.lead}</p>
+			<div class="mt-8 flex flex-wrap gap-3">
+				<a class="btn btn-accent" href="#proyectos">
+					{t.explore}
+					<Icon name="arrow-up-right" />
+				</a>
+				<a class="btn btn-ghost" href={t.github} target="_blank" rel="noopener noreferrer">
+					<Icon name="github" />
+					GitHub
+				</a>
+				<a class="btn btn-ghost" href={t.linkedin} target="_blank" rel="noopener noreferrer">
+					<Icon name="linkedin" />
+					LinkedIn
+				</a>
+			</div>
+			<p class="mt-10 max-w-2xl border-t border-line pt-6 leading-relaxed text-muted">
+				{t.about}
+				<span class="mt-2 block text-ink">{t.aboutMeta}</span>
+			</p>
+		</div>
+
+		<div
+			class="terminal"
+			data-terminal={JSON.stringify(t.terminal)}
+			role="region"
+			aria-label={t.terminal.label}
+		>
+			<div class="flex items-center gap-2 border-b border-line px-4 py-3">
+				<span class="h-2 w-2 rounded-full bg-line"></span>
+				<span class="h-2 w-2 rounded-full bg-line"></span>
+				<span class="h-2 w-2 rounded-full" style="background: var(--accent)"></span>
+				<span class="mono ml-2 text-xs text-muted">{t.terminal.label}</span>
+			</div>
+			<div class="terminal-log" data-log role="log">
+				<p class="whitespace-pre-wrap">{t.terminal.intro}</p>
+			</div>
+			<form class="terminal-input" autocomplete="off">
+				<span aria-hidden="true">$</span>
+				<label class="sr-only" for="terminal-command">{t.terminal.inputLabel}</label>
+				<input
+					id="terminal-command"
+					name="command"
+					type="text"
+					placeholder={t.terminal.placeholder}
+					aria-label={t.terminal.inputLabel}
+					autocomplete="off"
+					autocapitalize="off"
+					spellcheck="false"
+				/>
+			</form>
+			<p class="mono border-t border-line px-4 py-2 text-[11px] text-muted">{t.terminal.hint}</p>
+		</div>
+	</section>
+
+	<section id="enfoque" data-section class="reveal py-12">
+		<div class="max-w-2xl">
+			<h2 class="text-2xl font-semibold tracking-tight sm:text-3xl">{t.focusTitle}</h2>
+			<p class="mt-3 text-muted">{t.focusLead}</p>
+		</div>
+		<ul class="focus-list mt-8 max-w-xl">
+			{
+				t.focus.map((area, index) => (
+					<li class="sequence-item flex items-center gap-4 py-3 pl-4" style={`--step:${index}`}>
+						<svg viewBox="0 0 76 52" class="diagram h-12 w-16 shrink-0" aria-hidden="true">
+							<path class="draw signal" pathLength="1" d={branches[index].d} style={`--step:${index}`} />
+							<circle class="node" cx="70" cy={branches[index].y} r="3.5" style={`--step:${index}`} />
+						</svg>
+						<div>
+							<h3 class="font-medium">{area.title}</h3>
+							<p class="text-sm text-muted">{area.text}</p>
+						</div>
+					</li>
+				))
+			}
+		</ul>
+	</section>
+
+	<section id="experiencia" data-section class="py-12">
+		<h2 class="text-2xl font-semibold tracking-tight sm:text-3xl">{t.experienceTitle}</h2>
+		<div class="timeline mt-8">
+			{
+				t.jobs.map((job) => (
+					<article class:list={['card', job.current && 'is-current']}>
+						<div class="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between">
+							<div>
+								<h3 class="text-lg font-semibold">{job.role}</h3>
+								<p class="text-muted">{job.company}</p>
+							</div>
+							<p class="mono text-sm text-muted">{job.period}</p>
+						</div>
+						<p class="mt-3 leading-relaxed text-muted">{job.summary}</p>
+						{job.href && job.linkLabel && (
+							<a href={job.href} class="mt-3 inline-flex items-center gap-1 text-sm text-accent" target="_blank" rel="noopener noreferrer">
+								{job.linkLabel}
+								<Icon name="arrow-up-right" class="h-3.5 w-3.5" />
+							</a>
+						)}
+					</article>
+				))
+			}
+		</div>
+	</section>
+
+	<section id="proyectos" data-section class="py-12">
+		<div class="max-w-2xl">
+			<h2 class="text-2xl font-semibold tracking-tight sm:text-3xl">{t.projectsTitle}</h2>
+			<p class="mt-3 text-muted">{t.projectsLead}</p>
+		</div>
+		<div class="mt-8 grid gap-4 md:grid-cols-2">
+			{
+				t.projects.map((project) => (
+					<article id={`project-${project.id}`} class="card reveal flex flex-col">
+						<div class="flex items-start justify-between gap-3">
+							<div>
+								<h3 class="text-xl font-semibold">{project.name}</h3>
+								<p class="text-sm text-muted">{project.kind}</p>
+							</div>
+							{project.year && <p class="mono text-sm text-muted">{project.year}</p>}
+						</div>
+						<ProjectVisual kind={project.visual} nodes={project.nodes} label={project.visualLabel} />
+						<p class="mt-4 leading-relaxed text-muted">{project.summary}</p>
+						<ul class="mt-4 flex flex-wrap gap-2">
+							{project.stack.map((item) => (
+								<li class="chip">{item}</li>
+							))}
+						</ul>
+						{(project.href || project.site) && (
+							<div class="mt-4 flex flex-wrap gap-x-4 gap-y-2">
+								{project.href && (
+									<a href={project.href} class="inline-flex items-center gap-1 text-sm text-accent" target="_blank" rel="noopener noreferrer">
+										<Icon name="github" class="h-4 w-4" />
+										{t.code}
+									</a>
+								)}
+								{project.site && (
+									<a href={project.site} class="inline-flex items-center gap-1 text-sm text-accent" target="_blank" rel="noopener noreferrer">
+										{t.site}
+									</a>
+								)}
+							</div>
+						)}
+					</article>
+				))
+			}
+		</div>
+	</section>
+
+	<section id="conocimientos" data-section class="py-12">
+		<h2 class="text-2xl font-semibold tracking-tight sm:text-3xl">{t.skillsTitle}</h2>
+		<div class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+			{
+				t.skills.map((group) => (
+					<article class="card">
+						<h3 class="font-medium">{group.title}</h3>
+						<ul class="mt-3 flex flex-wrap gap-2">
+							{group.items.map((item) => (
+								<li class="chip">{item}</li>
+							))}
+						</ul>
+					</article>
+				))
+			}
+		</div>
+	</section>
+
+	<section id="formacion" data-section class="py-12">
+		<h2 class="text-2xl font-semibold tracking-tight sm:text-3xl">{t.formationTitle}</h2>
+		<article class="card mt-8">
+			<div class="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between">
+				<div>
+					<h3 class="text-lg font-semibold">{t.educationTitle}</h3>
+					<p class="text-muted">{t.educationPlace}</p>
+				</div>
+				<p class="mono text-sm text-muted">{t.educationPeriod}</p>
+			</div>
+			<p class="mt-3 text-accent">{t.educationDetail}</p>
+			<p class="mt-4 flex flex-wrap gap-x-4 gap-y-1 text-sm">
+				{t.profiles.map((profile) => (
+					<a class="text-accent" href={profile.href} target="_blank" rel="noopener noreferrer">{profile.label}</a>
+				))}
+			</p>
+			<p class="mt-4 text-sm text-muted">
+				<span class="text-ink">{t.languagesLabel}.</span> {t.languages}
+			</p>
+		</article>
+		<details class="card mt-4">
+			<summary class="flex items-center justify-between gap-4">
+				<span>
+					<span class="font-medium">{t.certsSummary}</span>
+					<span class="mt-1 block text-sm text-muted">{t.certsHint}</span>
+				</span>
+				<span class="mono text-sm text-muted">{t.certificates.length}</span>
+			</summary>
+			<ul class="mt-4 divide-y divide-line border-t border-line">
+				{
+					t.certificates.map((certificate) => (
+						<li class="flex flex-col gap-1 py-3 sm:flex-row sm:items-baseline sm:justify-between">
+							<div>
+								<p class="font-medium">{certificate.title}</p>
+								<p class="text-sm text-muted">{certificate.institution}</p>
+							</div>
+							<p class="mono text-sm text-muted">{certificate.year}</p>
+						</li>
+					))
+				}
+			</ul>
+		</details>
+	</section>
+
+	<footer class="border-t border-line py-10">
+		<div class="flex flex-wrap items-center gap-x-5 gap-y-2 text-sm">
+			<a class="text-accent" href={`mailto:${t.email}`}>{t.email}</a>
+			<a class="text-muted hover:text-ink" href={t.github} target="_blank" rel="noopener noreferrer">GitHub</a>
+			<a class="text-muted hover:text-ink" href={t.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a>
+			<a class="text-muted hover:text-ink" href={t.youtube} target="_blank" rel="noopener noreferrer">YouTube</a>
+			<a class="text-muted hover:text-ink" href={t.instagram} target="_blank" rel="noopener noreferrer">Instagram</a>
+		</div>
+		<p class="mt-4 max-w-xl text-sm text-muted">{t.footerNote}</p>
+	</footer>
+</main>
+
+<div class="palette-backdrop" data-palette hidden>
+	<div class="palette" role="dialog" aria-modal="true" aria-label={t.palette.title}>
+		<input class="palette-input" type="text" placeholder={t.palette.placeholder} aria-label={t.palette.placeholder} autocomplete="off" />
+		<div class="palette-list" role="listbox">
+			<p class="palette-label" data-palette-label>{t.palette.sections}</p>
+			{
+				t.sections.map((section) => (
+					<a
+						class="palette-item"
+						role="option"
+						href={`#${section.id}`}
+						data-palette-item
+						data-label={`${section.label} ${section.id}`}
+					>
+						<span>{section.label}</span>
+						<span class="mono text-xs text-muted">#{section.id}</span>
+					</a>
+				))
+			}
+			<p class="palette-label" data-palette-label>{t.palette.projects}</p>
+			{
+				t.projects.map((project) => (
+					<a
+						class="palette-item"
+						role="option"
+						href={`#project-${project.id}`}
+						data-palette-item
+						data-label={`${project.name} ${project.kind}`}
+					>
+						<span>{project.name}</span>
+						<span class="mono text-xs text-muted">{project.kind}</span>
+					</a>
+				))
+			}
+			<p class="palette-label" data-palette-label>{t.palette.actions}</p>
+			<button type="button" class="palette-item" data-palette-item data-action="theme" data-label={`${t.palette.theme} theme tema claro oscuro dark light`}>
+				<span>{t.palette.theme}</span>
+			</button>
+			<a class="palette-item" href={t.switchHref} data-palette-item data-label={`${t.palette.language} idioma language english español`}>
+				<span>{t.palette.language}</span>
+			</a>
+			<p class="px-3 py-4 text-sm text-muted" data-palette-empty hidden>{t.palette.empty}</p>
+		</div>
+		<p class="mono border-t border-line px-4 py-2 text-[11px] text-muted">{t.palette.hint}</p>
+	</div>
+</div>
+
+<div class="fixed bottom-5 right-5 z-40 flex flex-col gap-2">
+	<button type="button" class="float-btn" data-next hidden aria-label={t.nextSection}>
+		<Icon name="arrow-down" />
+	</button>
+	<button type="button" class="float-btn" data-top hidden aria-label={t.backTop}>
+		<Icon name="arrow-up" />
+	</button>
+</div>
+
+<p class="sr-only" data-theme-status aria-live="polite"></p>
+
+<script>
+	import { initUi } from '../scripts/ui';
+	initUi();
+</script>
+
+<style>
+	.when-dark,
+	.when-light {
+		display: contents;
+	}
+
+	html.dark .when-light,
+	html:not(.dark) .when-dark {
+		display: none;
+	}
+</style>

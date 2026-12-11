@@ -1,52 +1,28 @@
-# Astro Starter Kit: Basics
+# Portfolio de Juan Calisaya
+
+Sitio personal en Astro. La identidad es híbrida: página editorial, con una terminal opcional y diagramas que explican cada proyecto.
+
+La rama publicada sigue en `main`. Esta propuesta está en `feature/portfolio-hybrid`.
+
+## Ejecutar
 
 ```sh
-npm create astro@latest -- --template basics
+npm install
+npm run dev
 ```
 
-[![Open in StackBlitz](https://developer.stackblitz.com/img/open_in_stackblitz.svg)](https://stackblitz.com/github/withastro/astro/tree/latest/examples/basics)
-[![Open with CodeSandbox](https://assets.codesandbox.io/github/button-edit-lime.svg)](https://codesandbox.io/p/sandbox/github/withastro/astro/tree/latest/examples/basics)
-[![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/withastro/astro?devcontainer_path=.devcontainer/basics/devcontainer.json)
+- Inglés: http://localhost:4321/
+- Español: http://localhost:4321/es
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+`npm run build` genera el sitio en `dist/`.
 
-![just-the-basics](https://github.com/withastro/astro/assets/2244813/a0a5533c-a856-4198-8470-2d67b1d7c554)
+## Qué hace cada interacción
 
-## 🚀 Project Structure
+- **Ctrl K** abre la navegación rápida. Flechas, Enter y Escape la manejan. También hay un botón de búsqueda, así que no depende del atajo.
+- **Terminal.** Acepta `whoami`, `projects`, `skills`, `experience`, `theme`, `clear` y `help`. Las flechas recorren el historial. No llama al sistema.
+- **Trazos SVG.** Cada línea lleva `pathLength="1"`. El CSS la esconde con `stroke-dashoffset: 1` y la dibuja al entrar en pantalla. `prefers-reduced-motion` deja el trazo completo, sin animación.
+- **Temas.** Claro y oscuro, guardados en `localStorage` bajo la clave `theme`.
 
-Inside of your Astro project, you'll see the following folders and files:
+## Qué no está
 
-```text
-/
-├── public/
-│   └── favicon.svg
-├── src
-│   ├── assets
-│   │   └── astro.svg
-│   ├── components
-│   │   └── Welcome.astro
-│   ├── layouts
-│   │   └── Layout.astro
-│   └── pages
-│       └── index.astro
-└── package.json
-```
-
-To learn more about the folder structure of an Astro project, refer to [our guide on project structure](https://docs.astro.build/en/basics/project-structure/).
-
-## 🧞 Commands
-
-All commands are run from the root of the project, from a terminal:
-
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
-
-## 👀 Want to learn more?
-
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+TeleRehab no tiene una descripción confirmada en este repositorio, así que no aparece. El teléfono queda fuera de la página. No hay métricas ni detalle interno de Santillana.
